@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: backgroundFade 10s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFade {
+  0% {
+    background: linear-gradient(to right, #000000ff, #086786, #2d4e5c);
+  }
+  100% {
+    background: linear-gradient(to right, #500202, #312424, #663939);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(-30px);
+  animation: slideDown 1s ease-out forwards;
+}
+
+@keyframes slideDown {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease-in-out;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  animation: fadeIn 1s ease-in 0.2s both;
+}
+
+.search input {
+  flex: 1;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  margin-right: 10px;
+}
+
+.search button {
+  border: none;
+  outline: none;
+  background: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background: #ddd;
+  transform: rotate(20deg);
+}
+
+.search button img {
+  width: 20px;
+  height: 20px;
+}
+
+.weather-icon {
+  width: 120px;
+  margin: 20px auto;
+  filter: drop-shadow(2px 4px 6px black);
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.temp {
+  font-size: 64px;
+  font-weight: bold;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in 0.6s forwards;
+}
+
+.city {
+  font-size: 32px;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in 0.8s forwards;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding: 0 10px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in 1s forwards;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.col img {
+  width: 40px;
+  height: 40px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.humidity,
+.wind {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.error {
+  color: #ff4e4e;
+  font-weight: bold;
+  display: none;
+  margin-bottom: 15px;
+  font-size: 18px;
+  animation: shake 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
